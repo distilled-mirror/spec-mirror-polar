@@ -253,12 +253,11 @@ Read the [Webhooks guide →](https://polar.sh/docs/integrate/webhooks/endpoints
 
 ## Open Source & Community
 
-Polar is built in the open with full transparency and a growing community of
-contributors.
+Polar is built in the open with full transparency.
 
 > [card] [Open Source Codebase](https://github.com/polarsource/polar)
 >
-> Apache 2.0 license with 36+ contributors and growing
+> Apache 2.0 license
 
 > [card] [Public Development](https://github.com/polarsource/polar/issues)
 >
