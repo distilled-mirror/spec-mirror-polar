@@ -2,7 +2,7 @@
 > Fetch the complete documentation index at: https://polar.sh/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Account reviews
+# Account Reviews
 
 As a Merchant of Record (MoR), Polar resells your digital goods and services on your behalf. To do this responsibly, we verify that every business using Polar complies with our [Acceptable Use Policy](https://polar.sh/legal/acceptable-use-policy), and we continuously monitor transactions to prevent fraud, abuse, and high-risk activity.
 

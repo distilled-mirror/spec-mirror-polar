@@ -61,10 +61,6 @@
     "features/usage-based-billing/ingestion-strategies/stream-strategy",
     "features/usage-based-billing/introduction",
     "features/usage-based-billing/meters",
-    "guides/encore",
-    "guides/laravel",
-    "guides/nextjs",
-    "integrate/authentication",
     "integrate/cli/authentication",
     "integrate/cli/introduction",
     "integrate/cli/reference",
@@ -97,23 +93,6 @@
     "integrate/cli/webhooks",
     "integrate/customer-state",
     "integrate/mcp",
-    "integrate/oat",
-    "integrate/oauth2/connect",
-    "integrate/oauth2/introduction",
-    "integrate/oauth2/setup",
-    "integrate/sandbox",
-    "integrate/sdk/adapters/better-auth",
-    "integrate/sdk/adapters/introduction",
-    "integrate/sdk/adapters/laravel",
-    "integrate/sdk/adapters/nextjs",
-    "integrate/sdk/adapters/nuxt",
-    "integrate/sdk/adapters/tanstack-start",
-    "integrate/sdk/introduction",
-    "integrate/sdk/python",
-    "integrate/sdk/typescript",
-    "integrate/webhooks/delivery",
-    "integrate/webhooks/endpoints",
-    "integrate/webhooks/events",
     "introduction",
     "merchant-of-record/acceptable-use/introduction",
     "merchant-of-record/account-reviews",
@@ -123,13 +102,12 @@
     "merchant-of-record/supported-countries",
     "migrate",
     "migrate-lemon-squeezy",
-    "security",
-    "support"
+    "security"
   ],
   "failed": [
-    "_llms/api-reference.txt",
-    "_llms/api-reference/2026-04.txt",
-    "_llms/api-reference/2026-10.txt",
-    "_llms/api-reference/2027-01.txt"
+    "_llms/api.txt",
+    "_llms/api/2026-04.txt",
+    "_llms/api/2026-10.txt",
+    "_llms/api/2027-01.txt"
   ]
 }

@@ -2,7 +2,7 @@
 > Fetch the complete documentation index at: https://polar.sh/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Fees
+# Polar Pricing
 
 > Transparent, public pricing — pick the plan that fits
 
@@ -112,7 +112,7 @@ In addition, Polar offers manual withdrawals for developers. Keeping you in cont
 
 ## Volume pricing
 
-Large or fast-growing business? The published Scale plan is our cheapest public rate. If you need something custom on top of that, [reach out to us](https://polar.sh/docs/support.md).
+Large or fast-growing business? The published Scale plan is our cheapest public rate. If you need something custom on top of that, [reach out to us](https://polar.sh/docs/support).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

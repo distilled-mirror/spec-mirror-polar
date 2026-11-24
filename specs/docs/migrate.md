@@ -241,7 +241,7 @@ for payments it processes.
 >
 > Unsupported pricing should not block your migration. Polar can adapt to new
 > pricing models, so if some of your prices cannot be migrated,
-> [contact Polar support](https://polar.sh/docs/support.md).
+> [contact Polar support](https://polar.sh/docs/support).
 >
 > Polar also rechecks subscriptions during the switch. Subscriptions due to
 > renew within 24 hours, or set to end on a date other than their period end,
@@ -657,7 +657,7 @@ End with the smallest safe implementation slice. Wait for approval before
 editing code or changing billing state.
 ```
 
-Need help planning the migration? [Contact Polar support](https://polar.sh/docs/support.md).
+Need help planning the migration? [Contact Polar support](https://polar.sh/docs/support).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

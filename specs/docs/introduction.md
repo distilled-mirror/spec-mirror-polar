@@ -259,10 +259,6 @@ Polar is built in the open with full transparency.
 >
 > Apache 2.0 license
 
-> [card] [Public Development](https://github.com/polarsource/polar/issues)
->
-> Feature requests, roadmap, and issues - all developed in public
-
 > [card] Transparent Pricing
 >
 > No hidden fees or surprise charges. What you see is what you pay.
@@ -292,12 +288,6 @@ Polar is built in the open with full transparency.
 > **Complete API documentation**
 >
 > Interactive examples and SDKs
-
-> [card] [Join Our Community](https://discord.gg/Pnhfz3UThd)
->
-> **Get help from our team**
->
-> Active community and support
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -17,29 +17,36 @@ Team management lives under [**Settings → Members**](https://polar.sh/to/dashb
 
 ## Roles
 
-Every member of an organization has one of three roles:
+Every member of an organization has one of four roles:
 
 | Role | Description |
 | - | - |
 | **Owner** | There is always exactly one owner per organization. Has the same permissions as an admin. |
 | **Admin** | Full access to the organization — including managing members, finances, and organization settings. |
+| **Finance** | Read access to the business and its finances (balance, payouts), plus managing sales such as orders, subscriptions and refunds. Can see other members, but cannot edit products, customers or settings. |
 | **Member** | Operational access to day-to-day work (products, customers, orders, analytics) but cannot manage other members, finances, or organization settings. |
 
 ### Permissions
 
 The exact permissions granted by each role:
 
-| Permission | Member | Admin | Owner |
-| - | :-: | :-: | :-: |
-| View & manage products | ✓ | ✓ | ✓ |
-| View & manage customers | ✓ | ✓ | ✓ |
-| View & manage custom fields | ✓ | ✓ | ✓ |
-| View & manage sales (orders, subscriptions, refunds) | ✓ | ✓ | ✓ |
-| View & manage analytics | ✓ | ✓ | ✓ |
-| View other members | ✓ | ✓ | ✓ |
-| Invite, remove & change member roles | | ✓ | ✓ |
-| View & manage finances (balance, payouts) | | ✓ | ✓ |
-| Manage organization settings (including webhooks & API keys) | | ✓ | ✓ |
+| Permission | Member | Finance | Admin | Owner |
+| - | :-: | :-: | :-: | :-: |
+| View products | ✓ | ✓ | ✓ | ✓ |
+| Manage products | ✓ | | ✓ | ✓ |
+| View customers | ✓ | ✓ | ✓ | ✓ |
+| Manage customers | ✓ | | ✓ | ✓ |
+| View custom fields | ✓ | ✓ | ✓ | ✓ |
+| Manage custom fields | ✓ | | ✓ | ✓ |
+| View & manage sales (orders, subscriptions, refunds) | ✓ | ✓ | ✓ | ✓ |
+| View analytics | ✓ | ✓ | ✓ | ✓ |
+| Manage analytics | ✓ | | ✓ | ✓ |
+| Ingest events | ✓ | | ✓ | ✓ |
+| View other members | ✓ | ✓ | ✓ | ✓ |
+| Invite, remove & change member roles | | | ✓ | ✓ |
+| View finances (balance, transactions, payouts) | | ✓ | ✓ | ✓ |
+| Manage finances (payout account, payouts) | | | ✓ | ✓ |
+| Manage organization settings (including webhooks & API keys) | | | ✓ | ✓ |
 
 `owner` and `admin` carry the same permissions — the owner is distinguished by the fact that every organization always has exactly one, not by additional capabilities.
 
@@ -69,13 +76,13 @@ Only **admins** and **owners** can change roles.
 1. Go to [**Settings → Members**](https://polar.sh/to/dashboard/settings/members).
 2. Click the **⋯** menu on the member's row.
 3. Choose **Change role**.
-4. Select **Admin** or **Member** and click **Save**.
+4. Select **Admin**, **Finance** or **Member** and click **Save**.
 
 The role picker shows a side-by-side permissions matrix so you can confirm what each role grants before saving.
 
 > [!NOTE]
 >
-> **The owner's role can't be changed from this menu.** Every organization has exactly one owner at all times. Ownership can only be transferred to another member of the organization who has completed identity verification — please [contact support](https://polar.sh/docs/support.md) to request an ownership transfer.
+> **The owner's role can't be changed from this menu.** Every organization has exactly one owner at all times. Ownership can only be transferred to another member of the organization who has completed identity verification — please [contact support](https://polar.sh/docs/support) to request an ownership transfer.
 
 ## Removing a member
 
@@ -90,7 +97,7 @@ The removed member immediately loses access to the organization. They keep their
 
 > [!WARNING]
 >
-> **You can't remove the owner.** Every organization always has exactly one owner — to remove the current owner, ownership must first be transferred to another member who has completed identity verification. Please [contact support](https://polar.sh/docs/support.md) to request an ownership transfer.
+> **You can't remove the owner.** Every organization always has exactly one owner — to remove the current owner, ownership must first be transferred to another member who has completed identity verification. Please [contact support](https://polar.sh/docs/support) to request an ownership transfer.
 
 > [!WARNING]
 >
@@ -126,7 +133,7 @@ You can't leave an organization if you are:
 > [accordion] How do I transfer ownership of an organization?
 >
 > Ownership can only be transferred to another member of the organization who has completed identity verification. Every organization always has exactly one owner — the previous owner becomes an admin once the transfer completes.
-> Please [contact support](https://polar.sh/docs/support.md) to request an ownership transfer.
+> Please [contact support](https://polar.sh/docs/support) to request an ownership transfer.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

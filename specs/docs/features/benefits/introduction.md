@@ -2,7 +2,7 @@
 > Fetch the complete documentation index at: https://polar.sh/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Automated Benefits
+# Entitlements (Benefits)
 
 Polar offers built-in benefit (entitlements) automation for common upsells within the developer &
 designer ecosystem with more to come.

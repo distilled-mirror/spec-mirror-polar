@@ -62,7 +62,7 @@ You don't have to recreate your catalog by hand. Connect your coding agent to Po
 
 ## Questions
 
-If your question isn't answered here, [contact our support team](https://polar.sh/docs/support.md). Please include your current Lemon Squeezy setup (products, subscriptions and license keys) so we can help you faster.
+If your question isn't answered here, [contact our support team](https://polar.sh/docs/support). Please include your current Lemon Squeezy setup (products, subscriptions and license keys) so we can help you faster.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
