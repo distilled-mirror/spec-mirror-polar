@@ -10,13 +10,20 @@
 polar auth <subcommand> [flags]
 ```
 
+**Environment variables**
+
+| Variable | Description |
+| - | - |
+| `POLAR_ACCESS_TOKEN` | Use this token instead of polar auth login: an organization access token, or an OAuth or agent access token |
+| `POLAR_ENVIRONMENT` | Environment of POLAR\_ACCESS\_TOKEN: sandbox or production. Defaults to production |
+
 **Subcommands**
 
 * [`polar auth login`](#polar-auth-login) Sign in to Polar through your browser
 * [`polar auth whoami`](#polar-auth-whoami) Show the active organization
 * [`polar auth list`](#polar-auth-list) List the organizations you have access to
 * [`polar auth org`](#polar-auth-org) Choose the active organization
-* [`polar auth token`](#polar-auth-token) Create an organization access token for your app and print it
+* [`polar auth token`](#polar-auth-token) Give your app its own organization access token: a human approves it in the browser, with any --scope preselected, and the CLI prints it
 * [`polar auth logout`](#polar-auth-logout) Sign out and remove saved sessions
 
 ## polar auth login
@@ -53,6 +60,12 @@ Sign in to production again, replacing the saved session
 
 ```bash theme={null}
 polar auth login --production --new-session
+```
+
+Without a browser, e.g. in CI or as an agent, skip login and use an access token
+
+```bash theme={null}
+export POLAR_ACCESS_TOKEN=<token> POLAR_ENVIRONMENT=sandbox
 ```
 
 ## polar auth whoami
@@ -101,7 +114,7 @@ polar auth org acme
 
 ## polar auth token
 
-Create an organization access token for your app and print it
+Give your app its own organization access token: a human approves it in the browser, with any --scope preselected, and the CLI prints it
 
 ```bash theme={null}
 polar auth token [flags]
@@ -112,6 +125,7 @@ polar auth token [flags]
 | Flag | Type | Description |
 | - | - | - |
 | `--scope` | `string` | Scope to preselect on the token page, e.g. products:read. Repeatable |
+| `--org` | `string` | Organization ID or slug for this invocation only |
 
 **Examples**
 
@@ -125,6 +139,18 @@ Preselect scopes and store the token as a GitHub Actions secret without writing 
 
 ```bash theme={null}
 polar auth token --scope products:read --scope checkouts:write | gh secret set POLAR_ACCESS_TOKEN
+```
+
+As an agent without a saved session, use your own access token; a human still approves the app token
+
+```bash theme={null}
+POLAR_ACCESS_TOKEN=<your access token> polar auth token --org <org id> --scope events:write
+```
+
+Create a token for a specific organization
+
+```bash theme={null}
+polar auth token --org acme --scope events:write
 ```
 
 ## polar auth logout

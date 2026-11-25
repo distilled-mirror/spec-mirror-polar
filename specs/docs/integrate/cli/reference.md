@@ -56,5 +56,15 @@ These flags work with every command.
 | `--log-level` | `<all\|trace\|debug\|info\|warn\|warning\|error\|fatal\|none>` | Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none) |
 | `--json` | `boolean` | Print the result as JSON |
 
+## Environment variables
+
+The CLI reads these from your environment.
+
+| Variable | Description |
+| - | - |
+| `POLAR_ACCESS_TOKEN` | Use this token instead of polar auth login: an organization access token, or an OAuth or agent access token |
+| `POLAR_ENVIRONMENT` | Environment of POLAR\_ACCESS\_TOKEN: sandbox or production. Defaults to production |
+| `POLAR_CLI_TELEMETRY_OPTOUT` | Set to 1 to turn off anonymous telemetry. DO\_NOT\_TRACK=1 works too |
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
