@@ -12,8 +12,8 @@
 
 #### Migrating to Polar
 
-- [Migrate from Stripe](https://polar.sh/docs/migrate.md): Move customers, products, subscriptions, and payment data from Stripe to Polar.
-- [Migrate from Lemon Squeezy](https://polar.sh/docs/migrate-lemon-squeezy.md): What moving from Lemon Squeezy to Polar looks like today, and what we're still working on.
+- [Migrate from Stripe](https://polar.sh/docs/migrate.md): Move your customers, products, subscriptions and saved cards from Stripe to Polar.
+- [Migrate from Lemon Squeezy](https://polar.sh/docs/migrate-lemon-squeezy.md): Move your Lemon Squeezy subscriptions, customers, license keys and files to Polar before March 31, 2027.
 
 ### Agent Toolkit
 
