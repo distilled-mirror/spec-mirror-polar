@@ -3,7 +3,7 @@
 > Payments & Billing with 6 lines of code. Open Source & Global Merchant of Record.
 
 - [Documentation (121 pages)](https://polar.sh/docs/_llms/documentation.txt): Get started, Agents & CLI, Usage, Catalog, Checkout & customers, Billing, Analytics, Finance, Organization, Compliance & support.
-- [API (677 pages)](https://polar.sh/docs/_llms/api.txt): 2026-04, 2026-10, 2027-01.
+- [API (683 pages)](https://polar.sh/docs/_llms/api.txt): 2026-04, 2026-10, 2027-01.
 
 ## Changelog
 
@@ -23,10 +23,10 @@
 ## Indexes
 
 - [Documentation (121 pages)](https://polar.sh/docs/_llms/documentation.txt): Get started, Agents & CLI, Usage, Catalog, Checkout & customers, Billing, Analytics, Finance, Organization, Compliance & support.
-- [API (677 pages)](https://polar.sh/docs/_llms/api.txt): 2026-04, 2026-10, 2027-01.
-- [API / 2026-04 (237 pages)](https://polar.sh/docs/_llms/api/2026-04.txt): Get Started, SDKs & Frameworks, Core API, Customer Portal API, Webhooks, OAuth 2.0.
-- [API / 2026-10 (216 pages)](https://polar.sh/docs/_llms/api/2026-10.txt): Get Started, Core API, Customer Portal API, Webhooks, OAuth 2.0.
-- [API / 2027-01 (224 pages)](https://polar.sh/docs/_llms/api/2027-01.txt): Get Started, Core API, Customer Portal API, Webhooks, OAuth 2.0.
+- [API (683 pages)](https://polar.sh/docs/_llms/api.txt): 2026-04, 2026-10, 2027-01.
+- [API / 2026-04 (239 pages)](https://polar.sh/docs/_llms/api/2026-04.txt): Get Started, SDKs & Frameworks, Core API, Customer Portal API, Webhooks, OAuth 2.0.
+- [API / 2026-10 (218 pages)](https://polar.sh/docs/_llms/api/2026-10.txt): Get Started, Core API, Customer Portal API, Webhooks, OAuth 2.0.
+- [API / 2027-01 (226 pages)](https://polar.sh/docs/_llms/api/2027-01.txt): Get Started, Core API, Customer Portal API, Webhooks, OAuth 2.0.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
