@@ -9223,6 +9223,32 @@
             "description": "Filter by visibility."
           },
           {
+            "name": "meter_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid4"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "MeterID Filter",
+              "description": "Filter products with a metered price on one of these meters."
+            },
+            "description": "Filter products with a metered price on one of these meters."
+          },
+          {
             "name": "page",
             "in": "query",
             "required": false,
@@ -12885,11 +12911,333 @@
         "x-codeSamples": [
           {
             "lang": "python",
-            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organizations.update(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n    embed_hosts=['example.com', '*.example.com', 'localhost:3000'],\n)\nprint(response)\n"
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organizations.update(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n)\nprint(response)\n"
           },
           {
             "lang": "typescript",
-            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizations.update(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {\n    \"embed_hosts\": [\n      \"example.com\",\n      \"*.example.com\",\n      \"localhost:3000\"\n    ]\n  },\n);\nconsole.log(response);\n"
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizations.update(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {},\n);\nconsole.log(response);\n"
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{id}/embed-hosts": {
+      "get": {
+        "tags": [
+          "organizations",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "List Organization Embed Hosts",
+        "description": "List the hosts allowed to embed an organization's checkout.\n\n**Scopes**: `organizations:read` `organizations:write`",
+        "operationId": "organizations:list_embed_hosts",
+        "security": [
+          {
+            "oidc": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationEmbedHosts"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organizations_list_embed_hosts",
+        "x-tool-title": "List Organization Embed Hosts",
+        "x-tool-description": "List the hosts allowed to embed an organization's checkout.",
+        "x-tool-annotations": [
+          "read_only",
+          "idempotent"
+        ],
+        "x-polar-allowed-subjects": [
+          "Agent",
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organizations",
+        "x-speakeasy-name-override": "list_embed_hosts",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organizations.list_embed_hosts(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n)\nprint(response)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizations.listEmbedHosts(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n);\nconsole.log(response);\n"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "organizations",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "Add Organization Embed Hosts",
+        "description": "Allow hosts to embed an organization's checkout.\n\nHosts already on the list are left as they are.\n\n**Scopes**: `organizations:write`",
+        "operationId": "organizations:add_embed_hosts",
+        "security": [
+          {
+            "oidc": [
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationEmbedHostsAdd"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationEmbedHosts"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organizations_add_embed_hosts",
+        "x-tool-title": "Add Organization Embed Hosts",
+        "x-tool-description": "Allow hosts to embed an organization's checkout.\n\nHosts already on the list are left as they are.",
+        "x-polar-allowed-subjects": [
+          "Agent",
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organizations",
+        "x-speakeasy-name-override": "add_embed_hosts",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organizations.add_embed_hosts(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n    hosts=['example.com', '*.example.com', 'localhost:3000'],\n)\nprint(response)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizations.addEmbedHosts(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {\n    \"hosts\": [\n      \"example.com\",\n      \"*.example.com\",\n      \"localhost:3000\"\n    ]\n  },\n);\nconsole.log(response);\n"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "organizations",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "Remove Organization Embed Host",
+        "description": "Stop a host from embedding an organization's checkout.\n\nEmbeds on that host stop working at once.\n\n**Scopes**: `organizations:write`",
+        "operationId": "organizations:remove_embed_host",
+        "security": [
+          {
+            "oidc": [
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "host",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The host to remove, as written on the list.",
+              "title": "Host"
+            },
+            "description": "The host to remove, as written on the list."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationEmbedHosts"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organizations_remove_embed_host",
+        "x-tool-title": "Remove Organization Embed Host",
+        "x-tool-description": "Stop a host from embedding an organization's checkout.\n\nEmbeds on that host stop working at once.",
+        "x-tool-annotations": [
+          "destructive",
+          "idempotent"
+        ],
+        "x-polar-allowed-subjects": [
+          "Agent",
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organizations",
+        "x-speakeasy-name-override": "remove_embed_host",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organizations.remove_embed_host(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n    host='string',\n)\nprint(response)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizations.removeEmbedHost(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {\n    \"host\": \"string\"\n  },\n);\nconsole.log(response);\n"
           }
         ]
       }
@@ -23238,6 +23586,551 @@
           {
             "lang": "typescript",
             "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.customerSeats.claimSeat(\n  {\n    \"invitation_token\": \"string\"\n  },\n);\nconsole.log(response);\n"
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{id}/domains/": {
+      "get": {
+        "tags": [
+          "organization_domains",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "List Organization Domains",
+        "description": "List the domains of an organization, verified or pending.\n\n**Scopes**: `organizations:read` `organizations:write`",
+        "operationId": "organization_domains:list",
+        "security": [
+          {
+            "oidc": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:read",
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "Page number, defaults to 1.",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number, defaults to 1."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "Size of a page, defaults to 10. Maximum is 100.",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Size of a page, defaults to 10. Maximum is 100."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResource_OrganizationDomain_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission to manage the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotPermitted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organization_domains_list",
+        "x-tool-title": "List Organization Domains",
+        "x-tool-description": "List the domains of an organization, verified or pending.",
+        "x-tool-annotations": [
+          "read_only",
+          "idempotent"
+        ],
+        "x-polar-allowed-subjects": [
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-pagination": {
+          "type": "offsetLimit",
+          "inputs": [
+            {
+              "name": "page",
+              "in": "parameters",
+              "type": "page"
+            },
+            {
+              "name": "limit",
+              "in": "parameters",
+              "type": "limit"
+            }
+          ],
+          "outputs": {
+            "results": "$.items",
+            "numPages": "$.pagination.max_page"
+          }
+        },
+        "x-speakeasy-group": "organization_domains",
+        "x-speakeasy-name-override": "list",
+        "x-polar-pagination": {
+          "type": "page_limit",
+          "item_schema": {
+            "$ref": "#/components/schemas/OrganizationDomain"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nfor item in polar.organization_domains.iter_list(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n    page=1,\n    limit=10,\n):\n    print(item)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nfor await (const item of polar.organizationDomains.iterList(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {\n    \"page\": 1,\n    \"limit\": 10\n  },\n)) {\n  console.log(item);\n}\n"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "organization_domains",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "Create Organization Domain",
+        "description": "Add a domain to an organization, pending verification.\n\nAdd a DNS TXT record with the returned `verification_record_name` and\n`verification_record_value`, then verify the domain.\n\n**Scopes**: `organizations:write`",
+        "operationId": "organization_domains:create",
+        "security": [
+          {
+            "oidc": [
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationDomainCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission to manage the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotPermitted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The domain is already added to this organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDomainAlreadyExists"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organization_domains_create",
+        "x-tool-title": "Create Organization Domain",
+        "x-tool-description": "Add a domain to an organization, pending verification.\n\nAdd a DNS TXT record with the returned `verification_record_name` and\n`verification_record_value`, then verify the domain.",
+        "x-polar-allowed-subjects": [
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organization_domains",
+        "x-speakeasy-name-override": "create",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organization_domains.create(\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n    domain='example.com',\n)\nprint(response)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizationDomains.create(\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n  {\n    \"domain\": \"example.com\"\n  },\n);\nconsole.log(response);\n"
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{id}/domains/{domain_id}": {
+      "delete": {
+        "tags": [
+          "organization_domains",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "Delete Organization Domain",
+        "description": "Remove a domain from an organization.\n\nApple Pay and Google Pay stop on its hosts. The domain stays in the embed\nhosts.\n\n**Scopes**: `organizations:write`",
+        "operationId": "organization_domains:delete",
+        "security": [
+          {
+            "oidc": [
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "domain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Domain Id"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "You don't have the permission to manage the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotPermitted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or domain not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organization_domains_delete",
+        "x-tool-title": "Delete Organization Domain",
+        "x-tool-description": "Remove a domain from an organization.\n\nApple Pay and Google Pay stop on its hosts. The domain stays in the embed\nhosts.",
+        "x-tool-annotations": [
+          "destructive",
+          "idempotent",
+          "open_world"
+        ],
+        "x-polar-allowed-subjects": [
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organization_domains",
+        "x-speakeasy-name-override": "delete",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\npolar.organization_domains.delete(\n    '00000000-0000-4000-8000-000000000000',\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nawait polar.organizationDomains.delete(\n  \"00000000-0000-4000-8000-000000000000\",\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n);\n"
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{id}/domains/{domain_id}/verify": {
+      "post": {
+        "tags": [
+          "organization_domains",
+          "public",
+          "mcp",
+          "cli"
+        ],
+        "summary": "Verify Organization Domain",
+        "description": "Verify a domain by looking up its DNS TXT record.\n\nAdds the domain and its subdomains to the embed hosts. Once the organization\ncan take payments, Apple Pay and Google Pay work on them. DNS changes can\ntake a few minutes to propagate: retry on a 400. Verifying a verified domain\nreturns it unchanged.\n\n**Scopes**: `organizations:write`",
+        "operationId": "organization_domains:verify",
+        "security": [
+          {
+            "oidc": [
+              "organizations:write"
+            ]
+          },
+          {
+            "pat": [
+              "organizations:write"
+            ]
+          },
+          {
+            "oat": [
+              "organizations:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "domain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Domain Id"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid4",
+              "examples": [
+                "1dbfc517-0bbf-4301-9ba8-555ca42b9737"
+              ],
+              "description": "The organization ID.",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDomain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The DNS TXT record was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDomainVerificationFailed"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission to manage the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotPermitted"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or domain not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceNotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another organization already verified the domain.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDomainVerifiedElsewhere"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-tool-name": "organization_domains_verify",
+        "x-tool-title": "Verify Organization Domain",
+        "x-tool-description": "Verify a domain by looking up its DNS TXT record.\n\nAdds the domain and its subdomains to the embed hosts. Once the organization\ncan take payments, Apple Pay and Google Pay work on them. DNS changes can\ntake a few minutes to propagate: retry on a 400. Verifying a verified domain\nreturns it unchanged.",
+        "x-tool-annotations": [
+          "open_world"
+        ],
+        "x-polar-allowed-subjects": [
+          "Organization",
+          "User"
+        ],
+        "x-speakeasy-group": "organization_domains",
+        "x-speakeasy-name-override": "verify",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "source": "from polar.v2027_01 import Polar\n\npolar = Polar(\"polar_oat_xxx\")\n\nresponse = polar.organization_domains.verify(\n    '00000000-0000-4000-8000-000000000000',\n    '1dbfc517-0bbf-4301-9ba8-555ca42b9737',\n)\nprint(response)\n"
+          },
+          {
+            "lang": "typescript",
+            "source": "import { createPolar } from \"@polar-sh/sdk/2027-01\";\n\nconst polar = createPolar({\n  accessToken: \"polar_oat_xxx\",\n});\n\nconst response = await polar.organizationDomains.verify(\n  \"00000000-0000-4000-8000-000000000000\",\n  \"1dbfc517-0bbf-4301-9ba8-555ca42b9737\",\n);\nconsole.log(response);\n"
           }
         ]
       }
@@ -39911,7 +40804,7 @@
           "shared_payment_token_id"
         ],
         "title": "CheckoutConfirmSharedPaymentToken",
-        "description": "Confirm a checkout session using a Stripe shared payment token granted by an agent.\n\nOnly supported for one-time payments."
+        "description": "Confirm a checkout session using a Stripe shared payment token granted by an agent.\n\nSubscriptions require a recurring token matching the product's interval and\ncurrency, which is then charged on every renewal. Not supported for trials\nor free checkouts."
       },
       "CheckoutConfirmStripe": {
         "properties": {
@@ -41409,6 +42302,22 @@
             "type": "boolean",
             "title": "Allow Customer Updates",
             "description": "Whether customers can update their subscriptions from the customer portal."
+          },
+          "payment_ready": {
+            "type": "boolean",
+            "title": "Payment Ready",
+            "description": "Whether the organization can accept payments."
+          },
+          "payment_unavailable_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationPaymentUnavailableReason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the organization can't accept payments."
           }
         },
         "type": "object",
@@ -41420,7 +42329,9 @@
           "slug",
           "avatar_url",
           "proration_behavior",
-          "allow_customer_updates"
+          "allow_customer_updates",
+          "payment_ready",
+          "payment_unavailable_reason"
         ],
         "title": "CheckoutOrganization"
       },
@@ -43230,6 +44141,9 @@
             "type": "array",
             "title": "Payment Method Types",
             "description": "Payment method types to offer in the payment form."
+          },
+          "ucp": {
+            "$ref": "#/components/schemas/UCP"
           }
         },
         "type": "object",
@@ -43287,7 +44201,8 @@
           "discount",
           "organization",
           "attached_custom_fields",
-          "payment_method_types"
+          "payment_method_types",
+          "ucp"
         ],
         "title": "CheckoutPublic",
         "description": "Checkout session data retrieved using the client secret."
@@ -43879,6 +44794,9 @@
             "title": "Payment Method Types",
             "description": "Payment method types to offer in the payment form."
           },
+          "ucp": {
+            "$ref": "#/components/schemas/UCP"
+          },
           "customer_session_token": {
             "anyOf": [
               {
@@ -43947,6 +44865,7 @@
           "organization",
           "attached_custom_fields",
           "payment_method_types",
+          "ucp",
           "customer_session_token"
         ],
         "title": "CheckoutPublicConfirmed",
@@ -50168,6 +51087,9 @@
             "$ref": "#/components/schemas/CustomerOrderPayConfirmationToken"
           },
           {
+            "$ref": "#/components/schemas/CustomerOrderPaySharedPaymentToken"
+          },
+          {
             "$ref": "#/components/schemas/CustomerOrderPayWithoutCredentials"
           }
         ]
@@ -50284,6 +51206,63 @@
           "payment_method_id"
         ],
         "title": "CustomerOrderPayPaymentMethod"
+      },
+      "CustomerOrderPaySharedPaymentToken": {
+        "properties": {
+          "billing_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Billing Name",
+            "description": "The name of the customer that should appear on the invoice."
+          },
+          "billing_address": {
+            "$ref": "#/components/schemas/AddressInput",
+            "description": "The address of the customer that should appear on the invoice. Address fields used for tax calculation can only be updated on draft orders."
+          },
+          "tax_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Id",
+            "description": "Tax ID for the billing address on a draft order. Set to null to remove it."
+          },
+          "discount_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discount Code",
+            "description": "Discount code to apply to the draft order. Set to null to remove it."
+          },
+          "shared_payment_token_id": {
+            "type": "string",
+            "pattern": "^spt_[A-Za-z0-9_]+$",
+            "title": "Shared Payment Token Id",
+            "description": "ID of the Stripe shared payment token (`spt_...`)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "shared_payment_token_id"
+        ],
+        "title": "CustomerOrderPaySharedPaymentToken",
+        "description": "Pay an order with a Stripe shared payment token granted by an agent."
       },
       "CustomerOrderPayWithoutCredentials": {
         "properties": {
@@ -62201,6 +63180,26 @@
         ],
         "title": "ListResource[Order]"
       },
+      "ListResource_OrganizationDomain_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationDomain"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "title": "ListResource[OrganizationDomain]"
+      },
       "ListResource_Organization_": {
         "properties": {
           "items": {
@@ -69395,14 +70394,6 @@
             "$ref": "#/components/schemas/OrganizationDisputeSettings",
             "description": "Settings related to disputes"
           },
-          "embed_hosts": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Embed Hosts",
-            "description": "Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts — `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on."
-          },
           "country": {
             "anyOf": [
               {
@@ -69972,7 +70963,6 @@
           "customer_email_settings",
           "customer_portal_settings",
           "dispute_settings",
-          "embed_hosts",
           "account_id",
           "payout_account_id",
           "capabilities"
@@ -71133,6 +72123,214 @@
         "type": "object",
         "title": "OrganizationDisputeSettingsUpdate"
       },
+      "OrganizationDomain": {
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "Creation timestamp of the object.",
+            "examples": [
+              "2026-01-01T00:00:00.000000Z"
+            ]
+          },
+          "modified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "examples": [
+                  "2026-01-01T00:00:00.000000Z"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modified At",
+            "description": "Last modification timestamp of the object."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id",
+            "description": "The ID of the object."
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "description": "Domain name."
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "examples": [
+                  "2026-01-01T00:00:00.000000Z"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified At",
+            "description": "When Polar verified the domain. `null` while pending."
+          },
+          "verification_record_name": {
+            "type": "string",
+            "title": "Verification Record Name",
+            "description": "Name of the DNS TXT record that proves ownership."
+          },
+          "verification_record_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Record Value",
+            "description": "Value of the DNS TXT record that proves ownership."
+          }
+        },
+        "type": "object",
+        "required": [
+          "created_at",
+          "modified_at",
+          "id",
+          "domain",
+          "verified_at",
+          "verification_record_name",
+          "verification_record_value"
+        ],
+        "title": "OrganizationDomain"
+      },
+      "OrganizationDomainAlreadyExists": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "OrganizationDomainAlreadyExists",
+            "title": "Error",
+            "examples": [
+              "OrganizationDomainAlreadyExists"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "detail"
+        ],
+        "title": "OrganizationDomainAlreadyExists"
+      },
+      "OrganizationDomainCreate": {
+        "properties": {
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "description": "Domain name, without scheme or path.",
+            "examples": [
+              "example.com"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "title": "OrganizationDomainCreate"
+      },
+      "OrganizationDomainVerificationFailed": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "OrganizationDomainVerificationFailed",
+            "title": "Error",
+            "examples": [
+              "OrganizationDomainVerificationFailed"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "detail"
+        ],
+        "title": "OrganizationDomainVerificationFailed"
+      },
+      "OrganizationDomainVerifiedElsewhere": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "OrganizationDomainVerifiedElsewhere",
+            "title": "Error",
+            "examples": [
+              "OrganizationDomainVerifiedElsewhere"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "detail"
+        ],
+        "title": "OrganizationDomainVerifiedElsewhere"
+      },
+      "OrganizationEmbedHosts": {
+        "properties": {
+          "hosts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hosts",
+            "description": "Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts — `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on."
+          }
+        },
+        "type": "object",
+        "required": [
+          "hosts"
+        ],
+        "title": "OrganizationEmbedHosts"
+      },
+      "OrganizationEmbedHostsAdd": {
+        "properties": {
+          "hosts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hosts",
+            "description": "Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts — `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on.",
+            "examples": [
+              [
+                "example.com",
+                "*.example.com",
+                "localhost:3000"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "hosts"
+        ],
+        "title": "OrganizationEmbedHostsAdd"
+      },
       "OrganizationFeatureSettings": {
         "properties": {
           "issue_funding_enabled": {
@@ -71328,6 +72526,15 @@
           "subscription_renewal"
         ],
         "title": "OrganizationNotificationSettings"
+      },
+      "OrganizationPaymentUnavailableReason": {
+        "type": "string",
+        "enum": [
+          "test_mode",
+          "denied",
+          "unavailable"
+        ],
+        "title": "OrganizationPaymentUnavailableReason"
       },
       "OrganizationSocialLink": {
         "properties": {
@@ -72028,21 +73235,6 @@
           },
           "dispute_settings": {
             "$ref": "#/components/schemas/OrganizationDisputeSettingsUpdate"
-          },
-          "embed_hosts": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Embed Hosts",
-            "description": "Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts — `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on.",
-            "examples": [
-              [
-                "example.com",
-                "*.example.com",
-                "localhost:3000"
-              ]
-            ]
           },
           "default_presentment_currency": {
             "$ref": "#/components/schemas/PresentmentCurrency",
@@ -81649,6 +82841,148 @@
           "year"
         ],
         "title": "TrialInterval"
+      },
+      "UCP": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "Version of the Universal Commerce Protocol."
+          },
+          "payment_handlers": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/UCPPaymentHandler"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Payment Handlers",
+            "description": "Payment handlers an agent can pay with, keyed by handler name."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "payment_handlers"
+        ],
+        "title": "UCP",
+        "description": "Universal Commerce Protocol metadata."
+      },
+      "UCPCardInstrument": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "card",
+            "title": "Type",
+            "default": "card"
+          }
+        },
+        "type": "object",
+        "title": "UCPCardInstrument"
+      },
+      "UCPLinkInstrument": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "link",
+            "title": "Type",
+            "default": "link"
+          },
+          "config": {
+            "$ref": "#/components/schemas/UCPStripeBusinessProfile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config"
+        ],
+        "title": "UCPLinkInstrument"
+      },
+      "UCPPaymentHandler": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "spec": {
+            "type": "string",
+            "title": "Spec"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Schema"
+          },
+          "available_instruments": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/UCPCardInstrument"
+                },
+                {
+                  "$ref": "#/components/schemas/UCPLinkInstrument"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Available Instruments"
+          },
+          "config": {
+            "$ref": "#/components/schemas/UCPStripePaymentHandlerConfig"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "spec",
+          "schema",
+          "available_instruments",
+          "config"
+        ],
+        "title": "UCPPaymentHandler",
+        "description": "A payment handler, as defined by the Universal Commerce Protocol."
+      },
+      "UCPStripeBusinessProfile": {
+        "properties": {
+          "business_profile": {
+            "type": "string",
+            "title": "Business Profile",
+            "description": "ID of the Stripe business profile."
+          }
+        },
+        "type": "object",
+        "required": [
+          "business_profile"
+        ],
+        "title": "UCPStripeBusinessProfile"
+      },
+      "UCPStripePaymentHandlerConfig": {
+        "properties": {
+          "business_profile": {
+            "type": "string",
+            "title": "Business Profile",
+            "description": "ID of the Stripe business profile."
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "testmode",
+              "livemode"
+            ],
+            "title": "Environment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "business_profile",
+          "environment"
+        ],
+        "title": "UCPStripePaymentHandlerConfig"
       },
       "Unauthorized": {
         "properties": {
