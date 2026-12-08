@@ -42,7 +42,7 @@ Add the domains you own under **Settings → Domains** and verify them with a DN
 
 Grant usage credits on a customer's meter from the customer page or their usage table, with a preview of the new balance and how much overage the credits cover. The customer meter page now also shows credit history per billing period, including where each credit came from, and recent manual credits can be reversed.
 
-[Read more](https://polar.sh/docs/features/usage-based-billing/credits.md#granting-credits-manually)
+[Read more](https://polar.sh/docs/features/usage-based-billing/credits.md#grant-credits-manually)
 
 ## Bill usage on its own cycle
 
