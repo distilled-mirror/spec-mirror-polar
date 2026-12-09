@@ -20482,6 +20482,34 @@
             "description": "Filter by customer external ID."
           },
           {
+            "name": "benefit_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4",
+                  "description": "The benefit ID."
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid4",
+                    "description": "The benefit ID."
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "BenefitID Filter",
+              "description": "Filter by benefit ID."
+            },
+            "description": "Filter by benefit ID."
+          },
+          {
             "name": "external_benefit_id",
             "in": "query",
             "required": false,
@@ -48073,7 +48101,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units.",
             "examples": [
@@ -48896,7 +48924,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units.",
             "examples": [
@@ -52589,7 +52617,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units.",
             "examples": [
@@ -52978,7 +53006,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units so far in this billing period.",
             "examples": [
@@ -53811,7 +53839,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units so far in this billing period.",
             "examples": [
@@ -62752,7 +62780,7 @@
             "title": "Meter Id"
           },
           "units": {
-            "type": "integer",
+            "type": "number",
             "title": "Units"
           },
           "rollover": {
@@ -77409,7 +77437,7 @@
             ]
           },
           "credited_units": {
-            "type": "integer",
+            "type": "number",
             "title": "Credited Units",
             "description": "The number of credited units so far in this billing period.",
             "examples": [
